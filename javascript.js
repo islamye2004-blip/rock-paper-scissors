@@ -19,55 +19,65 @@ function getComputerChoice(){
 
 
 function getHumanChoice(){
-    let choice = prompt("Choose Rock, Paper or Scissors: ");
-    if ((choice != "Rock") && (choice !="Paper") && (choice !="Scissors"))
-        {
-            choice = getHumanChoice();
-
-        } 
-      
-     return choice;
+    let choice = event.target.textContent;
+    return choice;
+     
 }
+
 
 function playRound(humanChoice , computerChoice)
 {
-    console.log("You chose: "+humanChoice+", and the computer chose: "+computerChoice);
+    document.getElementById("roundResult").innerText="You chose: "+humanChoice+", and the computer chose: "+computerChoice;
     if((computerChoice === "Paper") && (humanChoice === "Rock"))
     {
         computerScore++;
-        console.log("The computer is the winner");
+        document.getElementById("gameResult").innerText="The computer is the winner";
+        document.getElementById("gameResult").style.color="red";
     }
     else if((computerChoice === "Rock") && (humanChoice === "Scissors"))
     {
         computerScore++;
-        console.log("The computer is the winner");
+        document.getElementById("gameResult").innerText="The computer is the winner";
+        document.getElementById("gameResult").style.color="red";
     }
     else if((computerChoice === "Scissors") && (humanChoice === "Paper"))
     {
         computerScore++;
-        console.log("The computer is the winner");
+        document.getElementById("gameResult").innerText="The computer is the winner";
+        document.getElementById("gameResult").style.color="red";
     }
 
     else if((computerChoice === "Rock") && (humanChoice === "Paper"))
     {
         humanScore++;
-        console.log("You are the winner");
+        document.getElementById("gameResult").innerText="You are the winner";
+        document.getElementById("gameResult").style.color="green";
     }
     else if((computerChoice === "Paper") && (humanChoice === "Scissors"))
     {
         humanScore++;
-        console.log("You are the winner");
+        document.getElementById("gameResult").innerText="You are the winner";
+        document.getElementById("gameResult").style.color="green";
     }
     else if((computerChoice === "Scissors") && (humanChoice === "Rock"))
     {
         humanScore++;
-        console.log("You are the winner");
+        document.getElementById("gameResult").innerText="You are the winner";
+        document.getElementById("gameResult").style.color="green";
     }
     else
     {
-        console.log("That is tie");
+        document.getElementById("gameResult").innerText="That is a tie!";
+        document.getElementById("gameResult").style.color="rgb(200, 223, 71)";
     }
-    console.log("Your score: "+humanScore+" ,Comuter score: "+computerScore);
+    document.getElementById("computerScore").innerText = "Computer: "+ computerScore;
+    document.getElementById("humanScore").innerText = "Player: "+ humanScore;
+    
 
 }
 
+function playGame(){
+    
+    
+    playRound(getHumanChoice() , getComputerChoice());
+}
